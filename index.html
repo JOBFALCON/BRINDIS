@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>🥂 Brindis por la familia</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== RESET ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #050505;
+            display: flex;
+            justify-content: center;
+            padding: 10px 8px;
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            -webkit-text-size-adjust: 100%;
+            overflow-x: hidden;
+            transition: background 0.5s ease;
+        }
+
+        /* ============================================================ */
+        /* CONFETI DE BIENVENIDA                                        */
+        /* ============================================================ */
+        #confetti-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 9999; overflow: hidden;
+            display: flex; justify-content: center;
+        }
+        .confetti {
+            position: absolute; top: -20px; width: 8px; height: 15px;
+            background: #d4af37; opacity: 0.8;
+            animation: confettiFall linear forwards;
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        .invitation {
+            max-width: 460px;
+            width: 100%;
+            background: #0a0a0f;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+            transition: border-color 0.5s ease;
+        }
+
+        /* ============================================================ */
+        /* 1. FONDO GLOBAL CON BRILLOS                                  */
+        /* ============================================================ */
+        .ambient-light {
+            position: fixed; 
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0; overflow: hidden;
+            transition: z-index 0.5s ease;
+        }
+        
+        body.vip-active .ambient-light {
+            z-index: 100;
+        }
+
+        .smoke {
+            position: absolute; width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+            filter: blur(30px); 
+            border-radius: 50%;
+            animation: moveSmoke 20s infinite alternate ease-in-out;
+            transition: background 0.5s ease;
+        }
+        body.vip-active .smoke.s1 { background: radial-gradient(circle, rgba(255, 0, 255, 0.15) 0%, transparent 70%); }
+        body.vip-active .smoke.s2 { background: radial-gradient(circle, rgba(0, 255, 255, 0.15) 0%, transparent 70%); }
+        body.vip-active .smoke.s3 { background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%); }
+
+        .smoke.s1 { top: -100px; left: -100px; animation-delay: 0s; }
+        .smoke.s2 { bottom: -100px; right: -100px; background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 70%); animation-delay: -5s; }
+        .smoke.s3 { top: 40%; left: 30%; width: 300px; height: 300px; background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 0%, transparent 70%); animation-duration: 15s; }
+
+        @keyframes moveSmoke {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, -50px) scale(1.2); }
+        }
+
+        .star {
+            position: absolute; top: -20px;
+            background: #fff; border-radius: 50%;
+            box-shadow: 0 0 12px 3px #d4af37, 0 0 25px 6px rgba(255,255,255,0.9);
+            animation: fall linear infinite; opacity: 0;
+            transition: box-shadow 0.5s ease;
+        }
+        body.vip-active .star {
+            box-shadow: 0 0 15px 4px #ff00ff, 0 0 30px 8px #00ffff;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(110vh) translateX(40px); opacity: 0; }
+        }
+
+        /* ============================================================ */
+        /* 2. PORTADA TEMÁTICA                                          */
+        /* ============================================================ */
+        .hero {
+            position: relative;
+            background: #000;
+            padding: 40px 20px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 0 0 24px 24px;
+            overflow: hidden;
+            z-index: 2;
+            background-image: radial-gradient(circle at 50% 0%, rgba(255, 0, 150, 0.15) 0%, transparent 50%),
+                              radial-gradient(circle at 0% 50%, rgba(0, 255, 255, 0.15) 0%, transparent 50%),
+                              radial-gradient(circle at 100% 50%, rgba(212, 175, 55, 0.15) 0%, transparent 50%);
+            transition: background-image 0.5s ease;
+        }
+
+        body.vip-active .hero {
+            background-image: radial-gradient(circle at 50% 0%, rgba(255, 0, 255, 0.4) 0%, transparent 60%),
+                              radial-gradient(circle at 0% 50%, rgba(0, 255, 255, 0.4) 0%, transparent 60%),
+                              radial-gradient(circle at 100% 50%, rgba(255, 0, 255, 0.4) 0%, transparent 60%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            border-radius: 12px;
+            pointer-events: none; z-index: 10;
+            box-shadow: inset 0 0 20px rgba(212, 175, 55, 0.2);
+            transition: border-color 0.5s ease, box-shadow 0.5s ease;
+        }
+        body.vip-active .hero::before {
+            border-color: #ff00ff;
+            box-shadow: inset 0 0 30px rgba(255, 0, 255, 0.4);
+        }
+
+        /* Luces Láser */
+        .laser-lights {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 1; overflow: hidden;
+        }
+        .laser {
+            position: absolute; top: -50%; left: 50%;
+            width: 12px; height: 200%;
+            background: linear-gradient(to bottom, transparent, #d4af37, transparent);
+            filter: blur(4px);
+            transform-origin: top center;
+            opacity: 0.6;
+            transition: all 0.5s ease;
+        }
+        .laser.l1 { transform: rotate(-45deg); animation: sweepLaser 6s infinite alternate ease-in-out; box-shadow: 0 0 30px 5px #d4af37; }
+        .laser.l2 { transform: rotate(45deg); animation: sweepLaser 8s infinite alternate-reverse ease-in-out; box-shadow: 0 0 30px 5px #d4af37; }
+        .laser.l3 { transform: rotate(-15deg); animation: sweepLaser 5s infinite alternate ease-in-out; box-shadow: 0 0 30px 5px #d4af37; }
+
+        body.vip-active .laser.l1 { width: 25px; box-shadow: 0 0 50px 10px #ff00ff; background: linear-gradient(to bottom, transparent, #ff00ff, transparent); }
+        body.vip-active .laser.l2 { width: 25px; box-shadow: 0 0 50px 10px #00ffff; background: linear-gradient(to bottom, transparent, #00ffff, transparent); }
+        body.vip-active .laser.l3 { width: 25px; box-shadow: 0 0 50px 10px #d4af37; background: linear-gradient(to bottom, transparent, #d4af37, transparent); }
+
+        @keyframes sweepLaser {
+            0% { transform: rotate(-30deg); opacity: 0.3; }
+            100% { transform: rotate(30deg); opacity: 0.8; }
+        }
+
+        .golden-circle-container {
+            position: relative;
+            width: 230px; height: 230px;
+            display: flex; justify-content: center; align-items: center;
+            z-index: 5;
+            margin-bottom: 10px;
+        }
+
+        .ring {
+            position: absolute; border-radius: 50%; border: 2px solid transparent;
+            background: linear-gradient(45deg, rgba(212,175,55,0.2), rgba(212,175,55,0.8), rgba(212,175,55,0.2)) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor; mask-composite: exclude;
+            transition: background 0.5s ease, box-shadow 0.5s ease;
+        }
+        
+        body.vip-active .ring {
+            background: linear-gradient(45deg, rgba(255,0,255,0.4), rgba(0,255,255,0.8), rgba(255,0,255,0.4)) border-box;
+        }
+
+        .ring-1 { width: 100%; height: 100%; transform: rotate(20deg) scaleY(0.95); filter: drop-shadow(0 0 15px rgba(212,175,55,0.8)) drop-shadow(0 0 30px rgba(212,175,55,0.4)); animation: spinRing 15s linear infinite; }
+        .ring-2 { width: 90%; height: 90%; transform: rotate(-15deg) scaleX(0.95); opacity: 0.8; border-color: #fff; box-shadow: 0 0 20px #d4af37; animation: spinRingReverse 20s linear infinite; }
+        .ring-3 { width: 110%; height: 110%; border: 1px solid rgba(212,175,55,0.4); transform: rotate(45deg) scaleY(0.85); animation: spinRing 25s linear infinite; }
+
+        @keyframes spinRing {
+            0% { transform: rotate(20deg) scaleY(0.95); }
+            100% { transform: rotate(380deg) scaleY(0.95); }
+        }
+        @keyframes spinRingReverse {
+            0% { transform: rotate(-15deg) scaleX(0.95); }
+            100% { transform: rotate(-375deg) scaleX(0.95); }
+        }
+
+        .glow-center {
+            position: absolute; width: 180px; height: 180px;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+            border-radius: 50%; filter: blur(20px);
+            animation: pulseGlow 2s infinite alternate;
+            transition: background 0.5s ease;
+        }
+        body.vip-active .glow-center {
+            background: radial-gradient(circle, rgba(255,0,255,0.3) 0%, transparent 70%);
+        }
+        @keyframes pulseGlow {
+            0% { transform: scale(0.9); opacity: 0.5; }
+            100% { transform: scale(1.2); opacity: 1; }
+        }
+
+        .hero-title-only {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.8rem;
+            color: #fff;
+            line-height: 1.1;
+            position: relative; z-index: 5;
+            text-align: center;
+            text-shadow: 0 0 10px #fff, 0 0 20px #d4af37, 0 0 40px #d4af37;
+            animation: neonPulse 3s infinite alternate;
+            transition: text-shadow 0.5s ease;
+            cursor: pointer;
+        }
+        body.vip-active .hero-title-only {
+            text-shadow: 0 0 20px #fff, 0 0 40px #ff00ff, 0 0 80px #00ffff;
+            animation: none;
+        }
+
+        @keyframes neonPulse {
+            0% { text-shadow: 0 0 10px #fff, 0 0 20px #d4af37, 0 0 40px #d4af37; }
+            100% { text-shadow: 0 0 15px #fff, 0 0 30px #d4af37, 0 0 60px #d4af37; }
+        }
+
+        /* Botón VIP (Bloqueado hasta la fecha) */
+        .vip-btn-wrapper {
+            z-index: 10; position: relative; margin-top: 15px;
+            display: flex; flex-direction: column; align-items: center; width: 100%;
+        }
+        .vip-btn {
+            position: relative;
+            background: rgba(25, 28, 35, 0.8);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: #fff; padding: 12px 24px; border-radius: 30px; font-size: 0.85rem; font-weight: 600;
+            cursor: pointer; transition: all 0.3s;
+            display: flex; flex-direction: column; align-items: center; gap: 5px; 
+            -webkit-tap-highlight-color: transparent; overflow: hidden;
+            width: 100%; max-width: 250px; margin-bottom: 10px;
+        }
+        .vip-progress-bar {
+            position: absolute; top: 0; left: 0; height: 100%; width: 0%;
+            background: linear-gradient(90deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.3));
+            transition: width 1s linear; z-index: 0;
+        }
+        .vip-btn-text { position: relative; z-index: 1; display: flex; align-items: center; gap: 5px; }
+        
+        /* Cuando el botón está desbloqueado por JS */
+        .vip-btn.unlocked {
+            border-color: #ff00ff; cursor: pointer;
+            box-shadow: 0 0 25px rgba(255, 0, 255, 0.6);
+            animation: pulseButton 2s infinite alternate;
+        }
+        .vip-btn.unlocked .vip-progress-bar {
+            background: linear-gradient(90deg, rgba(255, 0, 255, 0.2), rgba(255, 0, 255, 0.5)); width: 100% !important;
+        }
+        @keyframes pulseButton {
+            0% { box-shadow: 0 0 15px rgba(255, 0, 255, 0.4); }
+            100% { box-shadow: 0 0 35px rgba(255, 0, 255, 0.8); }
+        }
+        .vip-btn:active { transform: scale(0.95); }
+        body.vip-active .vip-btn {
+            background: #ff00ff; color: #000; font-weight: 700; border-color: #ff00ff;
+        }
+        body.vip-active .vip-btn .vip-progress-bar { background: transparent; }
+
+        /* ============================================================ */
+        /* 3. SECCIONES Y TEXTOS (OPTIMIZADO)                           */
+        /* ============================================================ */
+        .section {
+            padding: 12px 16px; margin: 10px 8px; 
+            background: rgba(25, 28, 35, 0.9);
+            -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); 
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            position: relative; z-index: 2; overflow: hidden;
+            transition: transform 0.3s ease, border-color 0.5s ease, box-shadow 0.5s ease, opacity 0.3s ease;
+        }
+
+        .section:active { transform: scale(0.98); }
+
+        body.vip-active .section {
+            border-color: #ff00ff;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 0, 255, 0.4);
+        }
+
+        /* Ocultar secciones no deseadas en Modo VIP */
+        body.vip-active .section.anfitriones,
+        body.vip-active .section.aviso,
+        body.vip-active .section.regalos,
+        body.vip-active .section.ubicacion,
+        body.vip-active .section.confirmar {
+            display: none;
+        }
+
+        /* CORCHO LIBRE: Oculto por defecto, visible solo en VIP */
+        .section.barra {
+            display: none;
+        }
+        body.vip-active .section.barra {
+            display: block;
+            animation: fadeInSecret 0.8s ease forwards;
+        }
+
+        /* Estilo especial para la sección secreta */
+        .section.vip-secret {
+            display: none; /* Oculto por defecto */
+            background: rgba(25, 28, 35, 0.95);
+            border-color: #ff00ff;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 0, 255, 0.4);
+            animation: fadeInSecret 0.8s ease forwards;
+        }
+        
+        body.vip-active .section.vip-secret {
+            display: block; /* Se muestra solo en VIP */
+        }
+
+        @keyframes fadeInSecret {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .section::after {
+            content: ''; position: absolute; pointer-events: none; z-index: 0;
+            filter: blur(20px); opacity: 0.3; transition: background 0.5s ease; 
+        }
+        .section.fecha::after { top: -50px; left: -50px; width: 150px; height: 150px; background: radial-gradient(circle, rgba(212, 175, 55, 0.3) 0%, transparent 70%); border-radius: 50%; }
+        .section.cronograma::after { top: 0; right: 0; width: 80px; height: 100%; background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent); filter: blur(15px); }
+
+        body.vip-active .section.fecha::after { background: radial-gradient(circle, rgba(255, 0, 255, 0.4) 0%, transparent 70%); }
+
+        .center-content { text-align: center; }
+
+        .separator {
+            width: 30px; height: 2px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+            margin: 4px auto 6px; box-shadow: 0 0 10px #d4af37;
+            transition: all 0.5s ease;
+        }
+        body.vip-active .separator {
+            background: linear-gradient(90deg, transparent, #00ffff, transparent);
+            box-shadow: 0 0 15px #00ffff;
+        }
+
+        /* Títulos Shimmer */
+        .shimmer-text {
+            color: #d4af37; 
+            text-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+            transition: color 0.5s ease, text-shadow 0.5s ease;
+            display: inline-block;
+        }
+        body.vip-active .shimmer-text {
+            color: #00ffff; 
+            text-shadow: 0 0 10px #ff00ff, 0 0 20px #00ffff, 0 0 30px #ff00ff;
+        }
+
+        .section h3, .section h4, .section h2 { position: relative; z-index: 1; margin-bottom: 2px; font-size: 1.05rem; }
+        .section p, .section div, .section span { position: relative; z-index: 1; }
+
+        /* Textos Blancos y Dorados por defecto */
+        .section p, .section .text-base {
+            color: #e0e0e0; 
+            transition: color 0.5s ease;
+        }
+        .section .highlight-gold, .countdown-number, .timeline-title {
+            color: #fff;
+            text-shadow: 0 0 10px #d4af37;
+            transition: color 0.5s ease, text-shadow 0.5s ease;
+        }
+        .countdown-label, .timeline-time, .timeline-desc {
+            color: #d4af37;
+            transition: color 0.5s ease;
+        }
+
+        /* Textos Neón en Modo VIP */
+        body.vip-active .section p, body.vip-active .section .text-base {
+            color: #e0e0ff !important;
+        }
+        body.vip-active .section .highlight-gold, body.vip-active .countdown-number, body.vip-active .timeline-title {
+            color: #fff !important;
+            text-shadow: 0 0 15px #ff00ff, 0 0 25px #00ffff !important;
+        }
+        body.vip-active .countdown-label, body.vip-active .timeline-time, body.vip-active .timeline-desc {
+            color: #00ffff !important; 
+            text-shadow: 0 0 8px #00ffff;
+        }
+
+        /* ============================================================ */
+        /* CONTADOR ESTILO "AESTHETIC" (IMAGEN)                         */
+        /* ============================================================ */
+        
+        .countdown-container {
+            padding: 15px 10px;
+        }
+
+        .countdown-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+
+        .countdown-box {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 55px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .countdown-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 50%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, transparent 100%);
+            border-radius: 12px 12px 0 0;
+            pointer-events: none;
+        }
+
+        body.vip-active .countdown-box {
+            border-color: rgba(0, 255, 255, 0.3);
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.2);
+            background: rgba(255, 0, 255, 0.05);
+        }
+
+        .countdown-number { 
+            font-size: 2.2rem; 
+            font-weight: 700; 
+            color: #fff; 
+            line-height: 1;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.5); 
+            position: relative;
+            z-index: 1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        body.vip-active .countdown-number {
+            text-shadow: 0 0 15px rgba(255, 0, 255, 0.8);
+        }
+
+        .countdown-label { 
+            font-size: 0.55rem; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            color: #a08c6a; 
+            font-weight: 600; 
+            margin-top: 4px;
+            z-index: 1;
+        }
+        
+        body.vip-active .countdown-label {
+            color: #00ffff;
+        }
+
+        .countdown-separator {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #d4af37;
+            margin-bottom: 15px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .next-milestone-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 16px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .milestone-icon {
+            background: rgba(212, 175, 55, 0.1);
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .milestone-text {
+            flex-grow: 1;
+        }
+
+        .milestone-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #a08c6a;
+            font-weight: 600;
+        }
+
+        .milestone-desc {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #fff;
+            margin-top: 2px;
+        }
+
+        .milestone-sub {
+            font-size: 0.75rem;
+            color: #d4af37;
+            margin-top: 2px;
+        }
+
+        body.vip-active .next-milestone-card {
+            border-color: rgba(255, 0, 255, 0.3);
+            background: rgba(255, 0, 255, 0.05);
+        }
+        body.vip-active .milestone-icon { background: rgba(255, 0, 255, 0.2); }
+        body.vip-active .milestone-title { color: #00ffff; }
+        body.vip-active .milestone-desc { color: #fff; text-shadow: 0 0 10px #ff00ff; }
+        body.vip-active .milestone-sub { color: #00ffff; }
+
+        /* ============================================================ */
+        /* LÍNEA DE TIEMPO Y BARRA DINÁMICA                             */
+        /* ============================================================ */
+        .timeline-progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            position: relative;
+            padding: 0 10px;
+            margin-top: 10px;
+        }
+
+        .timeline-progress::before {
+            content: '';
+            position: absolute;
+            top: 15px; left: 30px; right: 30px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1;
+        }
+
+        .timeline-line-fill {
+            position: absolute;
+            top: 15px;
+            left: 30px;
+            height: 2px;
+            width: 0%;
+            background: linear-gradient(90deg, #d4af37, #ffd700);
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.8);
+            z-index: 2;
+            transition: width 1s ease-in-out;
+        }
+
+        body.vip-active .timeline-line-fill {
+            background: linear-gradient(90deg, #ff00ff, #00ffff);
+            box-shadow: 0 0 10px #ff00ff, 0 0 20px #00ffff;
+        }
+
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 3;
+            position: relative;
+            width: 50px;
+            cursor: pointer;
+        }
+
+        .step-icon {
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            background: #1a1e26;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            display: flex; justify-content: center; align-items: center;
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+            transition: all 0.3s;
+        }
+
+        .step-label {
+            font-size: 0.6rem;
+            color: #5d7f8a;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .progress-step.completed .step-icon {
+            background: #d4af37;
+            color: #000;
+            border-color: #d4af37;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+        .progress-step.completed .step-label { color: #d4af37; }
+
+        .progress-step.active .step-icon {
+            background: #d4af37;
+            color: #000;
+            border-color: #d4af37;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.8);
+            animation: pulseStep 1.5s infinite alternate;
+        }
+        .progress-step.active .step-label { color: #d4af37; font-weight: 700; }
+
+        @keyframes pulseStep {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        /* Mapa */
+        .map-wrapper { border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.5); border: 1px solid rgba(212, 175, 55, 0.3); margin: 6px 0 8px; position: relative; z-index: 1; transition: border 0.5s ease; }
+        body.vip-active .map-wrapper { border-color: #ff00ff; }
+        .map-wrapper iframe { width: 100%; height: 140px; border: 0; display: block; filter: invert(90%) hue-rotate(180deg) contrast(1.2); }
+
+        /* Botones */
+        .btn-gold {
+            display: inline-block; background: rgba(212, 175, 55, 0.1); color: #fff;
+            padding: 10px 20px; border-radius: 60px; font-weight: 600;
+            letter-spacing: 1px; text-decoration: none; font-size: 0.9rem;
+            border: 1px solid #d4af37; box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease; text-align: center; width: 100%;
+            max-width: 220px; margin: 4px auto; cursor: pointer;
+            -webkit-tap-highlight-color: transparent; position: relative; z-index: 2;
+        }
+        .btn-gold:active { transform: scale(0.92); box-shadow: 0 0 30px rgba(212, 175, 55, 0.8); }
+        
+        body.vip-active .btn-gold {
+            border-color: #00ffff; box-shadow: 0 0 15px rgba(0, 255, 255, 0.4); color: #00ffff;
+        }
+        body.vip-active .btn-gold:active { box-shadow: 0 0 30px rgba(0, 255, 255, 0.8); }
+
+        .btn-whatsapp-papa { border-color: #25D366; box-shadow: 0 0 15px rgba(37, 211, 102, 0.3); background: rgba(37, 211, 102, 0.1); }
+        .btn-whatsapp-mama { border-color: #128C7E; box-shadow: 0 0 15px rgba(18, 140, 126, 0.3); background: rgba(18, 140, 126, 0.1); }
+
+        .team-buttons { display: flex; flex-direction: column; gap: 8px; align-items: center; margin-top: 8px; position: relative; z-index: 5;}
+        .team-buttons .btn-gold { max-width: 240px; }
+        .team-title { font-weight: 700; font-size: 0.95rem; letter-spacing: 1px; margin-bottom: 2px; text-shadow: 0 0 10px currentColor; }
+        .team-title.papa { color: #25D366; }
+        .team-title.mama { color: #d4af37; }
+
+        /* ============================================================ */
+        /* 4. CRONOGRAMA "AESTHETIC"                                    */
+        /* ============================================================ */
+        .timeline { position: relative; margin-top: 15px; text-align: left; }
+        .timeline-item { display: flex; align-items: flex-start; margin-bottom: 18px; position: relative; }
+        .timeline-item:last-child { margin-bottom: 0; }
+
+        .timeline-marker {
+            width: 5px; height: 40px; border-radius: 5px;
+            background: linear-gradient(180deg, #d4af37, #b87333);
+            margin-right: 15px; flex-shrink: 0;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+            animation: pulsoMarker 3s infinite alternate;
+        }
+
+        .timeline-time { font-size: 0.8rem; font-weight: 600; color: #d4af37; width: 65px; flex-shrink: 0; margin-top: 2px; text-align: left; }
+        .timeline-content { flex-grow: 1; padding-left: 10px; }
+        .timeline-title { font-size: 0.9rem; font-weight: 600; color: #fff; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; }
+        .timeline-desc { font-size: 0.75rem; color: #a08c6a; margin-top: 0; }
+        .timeline-number { font-size: 0.8rem; font-weight: 600; color: #5d7f8a; margin-left: 10px; margin-top: 2px; flex-shrink: 0; }
+
+        body.vip-active .timeline-marker { background: linear-gradient(180deg, #ff00ff, #00ffff); box-shadow: 0 0 15px rgba(255, 0, 255, 0.8), 0 0 30px rgba(0, 255, 255, 0.5); }
+        body.vip-active .timeline-time { color: #00ffff; text-shadow: 0 0 8px #00ffff; }
+        body.vip-active .timeline-desc { color: #e0e0ff; }
+        body.vip-active .timeline-number { color: #ff00ff; }
+
+        @keyframes pulsoMarker {
+            0% { box-shadow: 0 0 8px rgba(212, 175, 55, 0.3); }
+            100% { box-shadow: 0 0 18px rgba(212, 175, 55, 0.8); }
+        }
+
+        @media (max-width: 480px) {
+            .timeline-time { width: 55px; font-size: 0.75rem; }
+            .timeline-title { font-size: 0.85rem; }
+            .timeline-desc { font-size: 0.7rem; }
+            .timeline-number { font-size: 0.75rem; }
+            .timeline-marker { height: 35px; margin-right: 10px; }
+            .countdown-number { font-size: 1.8rem; }
+            .countdown-box { min-width: 45px; padding: 6px 8px; }
+            .countdown-separator { font-size: 1.5rem; }
+        }
+
+        /* Animaciones Scroll */
+        .section { opacity: 0; transform: translateY(20px); animation: fadeUp 0.8s forwards; animation-delay: calc(var(--i, 0) * 0.08s); }
+        .section:nth-child(2) { --i: 0; } .section:nth-child(3) { --i: 1; } .section:nth-child(4) { --i: 2; }
+        .section:nth-child(5) { --i: 3; } .section:nth-child(6) { --i: 4; } .section:nth-child(7) { --i: 5; }
+        .section:nth-child(8) { --i: 6; } .section:nth-child(9) { --i: 7; }
+        @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+        /* ===== MODALES ===== */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); z-index: 1000; justify-content: center; align-items: center; animation: fadeInModal 0.3s ease; }
+        .modal-overlay.active { display: flex; }
+        .modal-content { background: #0a0a0f; border-radius: 25px; padding: 20px 15px; max-width: 360px; width: 95%; text-align: center; box-shadow: 0 0 50px rgba(212, 175, 55, 0.2); animation: slideUpModal 0.4s ease; border: 1px solid #d4af37; max-height: 85vh; overflow-y: auto; transition: all 0.5s ease;}
+        body.vip-active .modal-content { border-color: #ff00ff; box-shadow: 0 0 50px rgba(255, 0, 255, 0.4); }
+        .modal-content h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #fff; margin-bottom: 8px; text-shadow: 0 0 10px #d4af37; }
+        .modal-content p { color: #c9bda8; font-size: 0.8rem; line-height: 1.4; }
+        .modal-close { margin-top: 12px; background: rgba(212, 175, 55, 0.1); color: #fff; border: 1px solid #d4af37; padding: 8px 20px; border-radius: 60px; font-size: 0.8rem; font-weight: 700; cursor: pointer; box-shadow: 0 0 15px rgba(212,175,55,0.2); }
+        @keyframes fadeInModal { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUpModal { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .mix-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+        .mix-list-item { display: flex; justify-content: space-between; align-items: center; background: rgba(255, 255, 255, 0.03); padding: 8px 12px; border-radius: 12px; border: 1px solid rgba(212, 175, 55, 0.2); cursor: pointer; transition: all 0.2s; text-decoration: none; }
+        .mix-list-item:active { background: rgba(212, 175, 55, 0.1); transform: scale(0.98); }
+        .mix-info { display: flex; align-items: center; gap: 8px; text-align: left; }
+        .mix-icon { font-size: 1.2rem; }
+        .mix-text { font-size: 0.8rem; font-weight: 600; color: #fff; }
+        .mix-btn-play { background: #d4af37; color: #000; border: none; border-radius: 50%; width: 26px; height: 26px; display: flex; justify-content: center; align-items: center; font-size: 0.7rem; cursor: pointer; box-shadow: 0 0 10px rgba(212,175,55,0.5); }
+
+        /* ============================================================ */
+        /* ESTILOS DE LA MESA DE REGALOS VIP                            */
+        /* ============================================================ */
+        .gift-search-container {
+            margin-bottom: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: #0a0a0f;
+            padding: 5px 0;
+        }
+        
+        .gift-search-input {
+            width: 100%;
+            padding: 10px 15px;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .gift-search-input::placeholder { color: #777; }
+        .gift-search-input:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        .gift-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+            padding-bottom: 10px;
+            max-height: 55vh;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+        
+        .gift-grid::-webkit-scrollbar { width: 6px; }
+        .gift-grid::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); border-radius: 10px; }
+        .gift-grid::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.5); border-radius: 10px; }
+
+        .gift-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 16px;
+            padding: 15px 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .gift-icon {
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+            filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.6));
+        }
+
+        .gift-text {
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: #fff;
+            line-height: 1.2;
+            margin-bottom: 8px;
+            min-height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gift-btn-link {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.15);
+            color: #d4af37;
+            border: 1px solid #d4af37;
+            padding: 4px 6px;
+            border-radius: 20px;
+            font-size: 0.6rem;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s;
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.2);
+        }
+        .gift-btn-link:active {
+            transform: scale(0.95);
+            background: #d4af37;
+            color: #000;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+        }
+
+        body.vip-active .gift-card { border-color: rgba(255, 0, 255, 0.4); }
+        body.vip-active .gift-icon { filter: drop-shadow(0 0 8px rgba(255, 0, 255, 0.8)); }
+        body.vip-active .gift-btn-link { border-color: #00ffff; color: #00ffff; }
+
+        /* ============================================================ */
+        /* CORRECCIÓN DEL BADGE +18                                     */
+        /* ============================================================ */
+        .badge-adultos { 
+            background: rgba(212, 175, 55, 0.1); 
+            padding: 6px 12px; 
+            border-radius: 60px; 
+            display: inline-block; 
+            color: #fff; 
+            font-weight: 600; 
+            font-size: 0.75rem; 
+            border: 1px solid rgba(212, 175, 55, 0.5); 
+            box-shadow: 0 0 10px rgba(212,175,55,0.2); 
+            position: relative; z-index: 1; margin-top: 4px; transition: all 0.5s ease; 
+        }
+        body.vip-active .badge-adultos { 
+            border-color: #ff00ff; 
+            box-shadow: 0 0 15px rgba(255,0,255,0.3); 
+            color: #fff; 
+        }
+    </style>
+</head>
+<body>
+
+<!-- CONFETI DE BIENVENIDA -->
+<div id="confetti-container"></div>
+
+<!-- Fondo animado global (Pasa al frente en modo VIP) -->
+<div class="ambient-light">
+    <div class="smoke s1"></div>
+    <div class="smoke s2"></div>
+    <div class="smoke s3"></div>
+    
+    <!-- Lluvia de estrellas -->
+    <div class="star" style="left: 5%; width: 2px; height: 2px; animation-duration: 5s; animation-delay: 0s;"></div>
+    <div class="star" style="left: 10%; width: 3px; height: 3px; animation-duration: 7s; animation-delay: 1.2s;"></div>
+    <div class="star" style="left: 15%; width: 1px; height: 1px; animation-duration: 4s; animation-delay: 2.5s;"></div>
+    <div class="star" style="left: 20%; width: 4px; height: 4px; animation-duration: 8s; animation-delay: 0.5s;"></div>
+    <div class="star" style="left: 30%; width: 2px; height: 2px; animation-duration: 6s; animation-delay: 3s;"></div>
+    <div class="star" style="left: 40%; width: 3px; height: 3px; animation-duration: 9s; animation-delay: 1.5s;"></div>
+    <div class="star" style="left: 50%; width: 1px; height: 1px; animation-duration: 5s; animation-delay: 4s;"></div>
+    <div class="star" style="left: 60%; width: 4px; height: 4px; animation-duration: 7.5s; animation-delay: 2.5s;"></div>
+    <div class="star" style="left: 70%; width: 2px; height: 2px; animation-duration: 6.5s; animation-delay: 0.2s;"></div>
+    <div class="star" style="left: 80%; width: 3px; height: 3px; animation-duration: 8s; animation-delay: 3.5s;"></div>
+    <div class="star" style="left: 90%; width: 1px; height: 1px; animation-duration: 4.5s; animation-delay: 1s;"></div>
+    <div class="star" style="left: 95%; width: 4px; height: 4px; animation-duration: 7s; animation-delay: 2.8s;"></div>
+</div>
+
+<div class="invitation">
+
+    <!-- 1. PORTADA CON BOTÓN MODO VIP ÚNICO -->
+    <div class="hero" id="heroSection">
+        <div class="laser-lights">
+            <div class="laser l1"></div>
+            <div class="laser l2"></div>
+            <div class="laser l3"></div>
+        </div>
+        
+        <div class="golden-circle-container">
+            <div class="ring ring-3"></div>
+            <div class="ring ring-1"></div>
+            <div class="ring ring-2"></div>
+            <div class="glow-center"></div>
+            <div class="hero-title-only" id="secretTrigger">Brindis por<br>la familia</div>
+        </div>
+
+        <div class="vip-btn-wrapper">
+            <!-- Botón único que cambia de estado automáticamente por JS -->
+            <button class="vip-btn" id="vipBtn">
+                <div class="vip-progress-bar" id="vipProgressBar"></div>
+                <div class="vip-btn-text" id="vipBtnText">
+                    🔒 Modo VIP (Bloqueado)
+                </div>
+            </button>
+        </div>
+    </div>
+
+    <!-- 2. FECHA + CONTADOR -->
+    <div class="section fecha" style="text-align:center;" id="contadorSection">
+        <div class="countdown-container">
+            <div class="countdown-row">
+                <div class="countdown-box">
+                    <div class="countdown-number" id="days">03</div>
+                    <div class="countdown-label">Días</div>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-box">
+                    <div class="countdown-number" id="hours">13</div>
+                    <div class="countdown-label">Horas</div>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-box">
+                    <div class="countdown-number" id="minutes">04</div>
+                    <div class="countdown-label">Min</div>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-box">
+                    <div class="countdown-number" id="seconds">45</div>
+                    <div class="countdown-label">Seg</div>
+                </div>
+            </div>
+
+            <div class="next-milestone-card">
+                <div class="milestone-icon">⏳</div>
+                <div class="milestone-text">
+                    <div class="milestone-title">¡Nos vemos pronto!</div>
+                    <div class="milestone-desc" id="milestone-desc">Faltan X días</div>
+                    <div class="milestone-sub" id="milestone-sub">¡No te lo pierdas!</div>
+                </div>
+            </div>
+
+            <div class="timeline-progress">
+                <div class="timeline-line-fill" id="timelineLineFill"></div>
+
+                <div class="progress-step completed" data-icon="✓">
+                    <div class="step-icon">✓</div>
+                    <div class="step-label">1 mes</div>
+                </div>
+                <div class="progress-step" data-icon="✓">
+                    <div class="step-icon">⏳</div>
+                    <div class="step-label">1 semana</div>
+                </div>
+                <div class="progress-step" data-icon="⏳">
+                    <div class="step-icon">⏳</div>
+                    <div class="step-label">2 días</div>
+                </div>
+                <div class="progress-step" data-icon="🔥">
+                    <div class="step-icon">🔥</div>
+                    <div class="step-label">1 día</div>
+                </div>
+                <div class="progress-step" data-icon="🎉" id="todayStep">
+                    <div class="step-icon">🎉</div>
+                    <div class="step-label">¡Hoy!</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. CRONOGRAMA -->
+    <div class="section cronograma">
+        <div style="display:flex; align-items:center; justify-content: center; margin-bottom:2px;">
+            <h3 class="shimmer-text" style="font-weight:400; letter-spacing:1px; font-size:1rem;">Cronograma de la Noche</h3>
+        </div>
+        <div class="separator" style="margin: 0 auto 6px;"></div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-time">07:40 PM</div>
+                <div class="timeline-content">
+                    <div class="timeline-title">Apertura Oficial</div>
+                    <div class="timeline-desc">El inicio de una gran noche.</div>
+                </div>
+                <div class="timeline-number">01</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-time">07:45 PM</div>
+                <div class="timeline-content">
+                    <div class="timeline-title">Estrella de la Noche</div>
+                    <div class="timeline-desc">El rugido de una nueva era.</div>
+                </div>
+                <div class="timeline-number">02</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-time">07:50 PM</div>
+                <div class="timeline-content">
+                    <div class="timeline-title">Pausa para la Foto</div>
+                    <div class="timeline-desc">Luces, cámara y acción.</div>
+                </div>
+                <div class="timeline-number">03</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-time">08:10 PM</div>
+                <div class="timeline-content">
+                    <div class="timeline-title">Arranque con Ritmo</div>
+                    <div class="timeline-desc">La pista se enciende.</div>
+                </div>
+                <div class="timeline-number">04</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-time">08:20 PM</div>
+                <div class="timeline-content">
+                    <div class="timeline-title">Factor Sorpresa</div>
+                    <div class="timeline-desc">Prepárate para reír.</div>
+                </div>
+                <div class="timeline-number">05</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-time">09:40 PM</div>
+                <div class="timeline-content">
+                    <div class="timeline-title">Banquete & Brindis</div>
+                    <div class="timeline-desc">Hora de reponer energía.</div>
+                </div>
+                <div class="timeline-number">06</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-time">10:20 PM</div>
+                <div class="timeline-content">
+                    <div class="timeline-title">Hora Loca</div>
+                    <div class="timeline-desc">Caos total. Saca tu lado fiestero.</div>
+                </div>
+                <div class="timeline-number">07</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-time">11:00 PM</div>
+                <div class="timeline-content">
+                    <div class="timeline-title">Bailetón: A Todo o Nada</div>
+                    <div class="timeline-desc">Sin límite de tiempo.</div>
+                </div>
+                <div class="timeline-number">08</div>
+            </div>
+        </div>
+
+        <div class="center-content" style="margin-top: 15px;">
+            <button id="openMixesBtn" class="btn-gold" style="max-width: 240px; display: inline-block; border: none; cursor: pointer; font-size: 0.85rem;">
+                🎵 Ver géneros del Bailetón
+            </button>
+        </div>
+    </div>
+
+    <!-- 5. AVISO ADULTOS -->
+    <div class="section aviso center-content">
+        <h4 class="shimmer-text" style="font-weight:400; letter-spacing:1px; font-size:1rem; margin-top:4px;">Una noche para adultos</h4>
+        <p class="text-base" style="font-size:0.8rem; max-width:250px; margin:0 auto 4px; line-height:1.3;">
+            Queremos celebrar este nuevo capítulo con nuestra gente, en un espacio pensado solo para adultos.
+        </p>
+        <div class="badge-adultos">
+            +18 Años · Sin niños · Sin excusas
+        </div>
+    </div>
+
+    <!-- 6. CORCHO LIBRE -->
+    <div class="section barra center-content">
+        <h4 class="shimmer-text" style="font-weight:300; letter-spacing:1px; margin-top:4px; font-size:1rem;">🍾 Corcho Libre 🍾</h4>
+        <p class="text-base" style="font-size:0.8rem; max-width:250px; margin:0 auto 6px; line-height: 1.5;">
+            ¡La fiesta se disfruta mejor con tu propio toque! 🔥<br><br>
+            Trae tu bebida favorita, prepara tu mejor mezcla y ven listo para brindar, compartir y pasarla increíble. ¡Aquí cada uno pone el sabor de la celebración! 🥂
+        </p>
+    </div>
+
+    <!-- 7. LISTA DE REGALOS -->
+    <div class="section regalos center-content">
+        <h4 class="shimmer-text" style="font-weight:300; letter-spacing:1px; margin-top:4px; font-size:1rem;">Mesa de Regalos</h4>
+        <p class="text-base" style="font-size:0.8rem; max-width:250px; margin:0 auto 6px;">
+            Tu presencia es nuestro mejor regalo. Si deseas tener un detalle, aquí te dejamos algunas ideas.
+        </p>
+        
+        <button id="openGiftsBtn" class="btn-gold" style="max-width:180px; display:inline-block; cursor:pointer;">
+            🎁 Ver Lista de Regalos
+        </button>
+    </div>
+
+    <!-- 8. UBICACIÓN -->
+    <div class="section ubicacion">
+        <div style="display:flex; align-items:center; justify-content: center; margin-bottom:2px;">
+            <h3 class="shimmer-text" style="font-weight:400; letter-spacing:1px; font-size:1rem;">Ubicación</h3>
+        </div>
+        <p class="text-base" style="font-size:0.85rem; margin-bottom:4px; text-align: center;">
+            <strong class="highlight-gold">Ate, Lima</strong><br>
+            <span style="font-size:0.7rem;" class="highlight-gold">12°00'48.8"S 76°52'13.3"W</span>
+        </p>
+        <div class="map-wrapper">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.8!2d-76.8726!3d-12.0136!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2s12%C2%B000'48.8%22S%2076%C2%B052'13.3%22W!5e0!3m2!1ses!2spe!4v1650000000000" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="center-content">
+            <a href="https://maps.app.goo.gl/3EhgothTeKg7x2gw6" target="_blank" class="btn-gold" style="max-width:160px; display:inline-block;">🌐 Ver ubicación</a>
+        </div>
+    </div>
+
+    <!-- 9. CONFIRMAR ASISTENCIA -->
+    <div class="section confirmar center-content" style="background: rgba(25, 28, 35, 0.95);">
+        <h4 class="shimmer-text" style="font-weight:300; letter-spacing:1px; margin-top:4px; font-size:1rem;">Confirmación de Asistencia</h4>
+        <p class="text-base" style="font-size:0.8rem; max-width:250px; margin:0 auto 4px;">
+            ¡Queremos celebrar con nuestra gente! Confirma tu asistencia para que todo esté listo para una gran noche.
+        </p>
+
+        <div class="team-buttons">
+            <div>
+                <div class="team-title papa">🕺 Team Job</div>
+                <a href="https://wa.me/51949238522?text=Hola%20Job%2C%20confirmo%20mi%20asistencia%20al%20Brindis%20por%20la%20familia" target="_blank" class="btn-gold btn-whatsapp-papa">
+                    💬 Confirmar con Job
+                </a>
+            </div>
+            <div>
+                <div class="team-title mama">💃 Team Luz</div>
+                <a href="https://wa.me/51967833458?text=Hola%20Luz%2C%20confirmo%20mi%20asistencia%20al%20Brindis%20por%20la%20familia" target="_blank" class="btn-gold btn-whatsapp-mama">
+                    💬 Confirmar con Luz
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 10. SECCIÓN SECRETA VIP -->
+    <div class="section vip-secret center-content">
+        <h4 class="shimmer-text" style="font-weight:400; letter-spacing:1px; font-size:1.2rem; margin-top:4px;">🎁 ¡Participa por el Premio! 🎁</h4>
+        <div class="separator"></div>
+        <p class="text-base" style="font-size:0.9rem; max-width:280px; margin:0 auto 10px; line-height: 1.5;">
+            Confirma tu asistencia ahora y participa para ser una de las <strong>10 primeras personas</strong> en llevarte un premio sorpresa en la fiesta.
+        </p>
+        <p style="font-size: 0.8rem; color: #ffd700; font-weight: 600; margin-bottom: 15px;">
+            ¡Te esperamos y te deseamos suerte! 🍀
+        </p>
+        <p style="font-size: 0.75rem; color: #c9bda8; margin-bottom: 15px;">
+            (Si eres uno de los 10 primeros, te estaremos confirmando por aquí)
+        </p>
+
+        <a href="https://wa.me/51949238522?text=Hola%20Job%2C%20confirmo%20mi%20asistencia%20al%20Brindis%20por%20la%20familia%20y%20quiero%20participar%20por%20el%20premio%20VIP.%20%C2%A1Soy%20uno%20de%20los%2010%20primeros!" target="_blank" class="btn-gold btn-whatsapp-papa" style="max-width:260px; display:inline-block;">
+            💬 Confirmar para el Premio
+        </a>
+    </div>
+
+</div>
+
+<!-- ===== MODAL DE LISTA DE REGALOS (ESTILO VIP CON BUSCADOR Y SCROLL) ===== -->
+<div class="modal-overlay" id="giftsModal">
+    <div class="modal-content" style="padding: 20px 15px; border-color: #ffd700;">
+        <h3 style="font-family: 'Great Vibes', cursive; font-size: 2rem; color: #d4af37; margin-bottom: 5px;">Mesa de Regalos</h3>
+        <p style="margin-bottom:10px; font-size:0.75rem; color: #aaa;">Tu presencia es nuestro mejor regalo. Si deseas tener un detalle, aquí tienes algunas ideas.</p>
+        
+        <div class="gift-search-container">
+            <input type="text" id="giftSearchInput" class="gift-search-input" placeholder="🔍 Buscar un regalo...">
+        </div>
+
+        <div class="gift-grid" id="giftGrid">
+            <!-- 1. Coche de Bebé -->
+            <div class="gift-card">
+                <div class="gift-icon">👶🚗</div>
+                <div class="gift-text">Coche de Bebé</div>
+                <a href="https://infanti.com.pe/products/coche-paseo-reverse-infanti?variant=52999991591212" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+            
+            <!-- 2. Colchoneta para Coche -->
+            <div class="gift-card">
+                <div class="gift-icon">🛌</div>
+                <div class="gift-text">Colchoneta para Coche</div>
+                <a href="https://infanti.com.pe/collections/accesorios-2/products/colchoneta-para-coche-foca-azul" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 3. Limpiador de Biberones -->
+            <div class="gift-card">
+                <div class="gift-icon">🧴</div>
+                <div class="gift-text">Limpiador de Biberones</div>
+                <a href="https://infanti.com.pe/collections/accesorios-3/products/limpiador-natural-1000ml-salvy" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 4. Bolsa de Leche Materna -->
+            <div class="gift-card">
+                <div class="gift-icon">🍼</div>
+                <div class="gift-text">Bolsa de Leche Materna</div>
+                <a href="https://infanti.com.pe/collections/accesorios-3/products/bolsa-de-leche-materna-x-50-und" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 5. Bañera -->
+            <div class="gift-card">
+                <div class="gift-icon">🛁</div>
+                <div class="gift-text">Bañera para Bebé</div>
+                <a href="https://infanti.com.pe/products/mc-indigo-plus?variant=52762480771372" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 6. Peine y Cepillo -->
+            <div class="gift-card">
+                <div class="gift-icon">👶</div>
+                <div class="gift-text">Set de Peine y Cepillo</div>
+                <a href="https://infanti.com.pe/collections/cuidados-y-aseo-del-bebe/products/7733-set-cepiilo-y-peine-birdies-verde" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 7. Crema Protectora -->
+            <div class="gift-card">
+                <div class="gift-icon">🧴</div>
+                <div class="gift-text">Crema Protectora</div>
+                <a href="https://infanti.com.pe/collections/cuidados-y-aseo-del-bebe/products/emu-zaidman-dermaprot-pot-100gx1" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+            
+            <!-- 8. Enterizos -->
+            <div class="gift-card">
+                <div class="gift-icon">👕</div>
+                <div class="gift-text">Set de Enterizos</div>
+                <a href="https://nua.pe/products/set-2-enterizos-tundosado-nino-beige-mayoral?variant=46075847639213" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 9. Pañales G en adelante -->
+            <div class="gift-card">
+                <div class="gift-icon">👶</div>
+                <div class="gift-text">Pañales G en Adelante</div>
+                <a href="https://www.metro.pe/pa-ales-huggies-dermacare-talla-g-84un-1067538/p?idsku=39338925" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 10. Shampoo -->
+            <div class="gift-card">
+                <div class="gift-icon">🧴</div>
+                <div class="gift-text">Shampoo para Bebé</div>
+                <a href="https://www.mifarma.com.pe/producto/bano-y-shampoo-eucerin-baby-para-piel-sensible/010767" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 11. Silla Evolutiva -->
+            <div class="gift-card">
+                <div class="gift-icon">🪑</div>
+                <div class="gift-text">Silla Evolutiva</div>
+                <a href="https://aserrinperu.com/producto/silla-haru-montessori-peru/" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 12. Triángulo Evolutivo -->
+            <div class="gift-card">
+                <div class="gift-icon">🔺</div>
+                <div class="gift-text">Triángulo Evolutivo</div>
+                <a href="https://aserrinperu.com/producto/triangulo-pikler-evolutivo-madera/" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 13. Librero -->
+            <div class="gift-card">
+                <div class="gift-icon">📚</div>
+                <div class="gift-text">Librero de Madera</div>
+                <a href="https://aserrinperu.com/producto/librero-leo/" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 14. Caminador -->
+            <div class="gift-card">
+                <div class="gift-icon">🚶</div>
+                <div class="gift-text">Caminador de Madera</div>
+                <a href="https://aserrinperu.com/producto/caminador-madera-montessori-bebe/" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 15. Monitor de Bebé -->
+            <div class="gift-card">
+                <div class="gift-icon">📹</div>
+                <div class="gift-text">Monitor de Bebé</div>
+                <a href="https://www.falabella.com.pe/falabella-pe/product/156429373/monitor-de-bebe-vision-nocturna-wifi-hd/156429374" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 16. Muselinas -->
+            <div class="gift-card">
+                <div class="gift-icon">🌙</div>
+                <div class="gift-text">Muselinas</div>
+                <a href="https://www.falabella.com.pe/falabella-pe/product/159073420/manta-de-muselina-para-bebe-100-algodon-6-capas-diseno-dinosaurio/159073421" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 17. Mantas -->
+            <div class="gift-card">
+                <div class="gift-icon">🛏️</div>
+                <div class="gift-text">Mantas de Algodón</div>
+                <a href="https://www.falabella.com.pe/falabella-pe/product/21500949/manta-unisex-pack-x4-algodon-carters/21500950" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 18. Babero -->
+            <div class="gift-card">
+                <div class="gift-icon">🍽️</div>
+                <div class="gift-text">Babero Manga Larga</div>
+                <a href="https://www.falabella.com.pe/falabella-pe/product/158760602/babero-manga-larga-diseno-dinosaurio-azul-talla-90/158760603" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 19. Kit de Comida -->
+            <div class="gift-card">
+                <div class="gift-icon">🥣</div>
+                <div class="gift-text">Kit de Comida</div>
+                <a href="https://simple.ripley.com.pe/kit-completo-versatino-con-mini-cup-6m-pmp20001294471" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 20. Libro de Textura -->
+            <div class="gift-card">
+                <div class="gift-icon">📖</div>
+                <div class="gift-text">Libro de Textura</div>
+                <a href="https://www.falabella.com.pe/falabella-pe/product/155574181/libro-texturas-de-alto-relieve-animales/155574182" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 21. Libro 1 -->
+            <div class="gift-card">
+                <div class="gift-icon">📕</div>
+                <div class="gift-text">Libro de Dinosaurios</div>
+                <a href="https://www.crisol.com.pe/libro-a-los-bebes-les-encantan-los-dinosaurios-9786075771052" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 22. Libro 2 -->
+            <div class="gift-card">
+                <div class="gift-icon">📘</div>
+                <div class="gift-text">Libro Los Bebés se Ríen</div>
+                <a href="https://www.crisol.com.pe/libro-los-bebes-se-rien-mucho-9788414060032" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 23. Mi Primera Biblioteca -->
+            <div class="gift-card">
+                <div class="gift-icon">📚</div>
+                <div class="gift-text">Mi Primera Biblioteca</div>
+                <a href="https://www.sbs.com.pe/mi-primera-biblioteca-cuentos-de-hadas.html" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 24. Kit de Cepillo para Biberones -->
+            <div class="gift-card">
+                <div class="gift-icon">🪥</div>
+                <div class="gift-text">Kit Cepillo Biberones</div>
+                <a href="https://www.falabella.com.pe/falabella-pe/product/80070853/kit-de-cepillo-para-biberones-momcozy/80070853" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 25. Alfombra -->
+            <div class="gift-card">
+                <div class="gift-icon">🧶</div>
+                <div class="gift-text">Alfombra Antigolpes</div>
+                <a href="https://www.carestino.com.pe/producto/alfombra-antigolpes-reversible-plegable-180x200-paseo/" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 26. Corral -->
+            <div class="gift-card">
+                <div class="gift-icon">🚧</div>
+                <div class="gift-text">Corral para Bebé</div>
+                <a href="https://www.falabella.com.pe/falabella-pe/product/126096121/CORRAL-PARA-BEBE-DOBLE-PUERTA-2.0-CON-ALFOMBRA-PLEGABLE/126096122" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 27. Toalla -->
+            <div class="gift-card">
+                <div class="gift-icon">🧺</div>
+                <div class="gift-text">Toalla con Capucha</div>
+                <a href="https://nua.pe/products/toalla-con-capucha-blanco-gris" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 28. Lima de Uñas -->
+            <div class="gift-card">
+                <div class="gift-icon">💅</div>
+                <div class="gift-text">Lima de Uñas Eléctrica</div>
+                <a href="https://babygash.pe/p/lima-de-unas-electrica-para-bebes-momcozy-bajo-nivel-de-ruido/" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 29. Fular -->
+            <div class="gift-card">
+                <div class="gift-icon">🤱</div>
+                <div class="gift-text">Fular Portabebé</div>
+                <a href="https://www.maternelle.pe/products/fular-portabebe-ergonomico-maternelle" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 30. Fórmula -->
+            <div class="gift-card">
+                <div class="gift-icon">🥛</div>
+                <div class="gift-text">Fórmula Enfamil</div>
+                <a href="https://inkafarma.pe/producto/enfamil-premium-promental-enfacare/079561" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 31. Almohada de Lactancia -->
+            <div class="gift-card">
+                <div class="gift-icon">🛋️</div>
+                <div class="gift-text">Almohada de Lactancia</div>
+                <a href="https://www.mercadolibre.com.pe/almohada-de-lactancia-y-estimulacion-5-en-1-maternelle-gris-dinosaurio/p/MPE78314110?pdp_filters=item_id%3AMPE1095279170" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 32. Saco de Dormir -->
+            <div class="gift-card">
+                <div class="gift-icon">🌙</div>
+                <div class="gift-text">Saco de Dormir</div>
+                <a href="https://www.mercadolibre.com.pe/giocare-saco-dormir-bolsita-algodon/up/MPEU4917692831#polycard_client=search-desktop&be_origin=backend&overlay_label=not_apply&search_layout=grid&position=2&type=product&tracking_id=a7b59a97-d11d-448d-8a59-011c1497bb76&overlay_label_capability=not_apply&wid=MPE1095266130&sid=search" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 33. Almohadita Antialérgica -->
+            <div class="gift-card">
+                <div class="gift-icon">☁️</div>
+                <div class="gift-text">Almohadita Antialérgica</div>
+                <a href="https://www.mercadolibre.com.pe/almohadita-antialergica-nino-maternelle-color-verde/p/MPE66265790?pdp_filters=official_store%3A59007#polycard_client=search-desktop&be_origin=backend&overlay_label=not_apply&search_layout=grid&position=2&type=product&tracking_id=eeea2358-071a-4793-b407-f34b53fac491&overlay_label_capability=not_apply&wid=MPE1009830032&sid=search" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 34. Pantalón Anticólicos -->
+            <div class="gift-card">
+                <div class="gift-icon">👖</div>
+                <div class="gift-text">Pantalón Anticólicos</div>
+                <a href="https://petitpima.com.pe/shop/pantalon-jogger-con-pretina-ancha/" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 35. Enterizo Acolchado -->
+            <div class="gift-card">
+                <div class="gift-icon">🧥</div>
+                <div class="gift-text">Enterizo Acolchado</div>
+                <a href="https://petitpima.com.pe/shop/enterizo-acolchado/" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 36. Enterizo Manga Corta -->
+            <div class="gift-card">
+                <div class="gift-icon">👕</div>
+                <div class="gift-text">Enterizo Manga Corta</div>
+                <a href="https://petitpima.com.pe/shop/enterizo-manga-corta-estampado-6m-a-24m/" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 37. Body Cruzado -->
+            <div class="gift-card">
+                <div class="gift-icon">👶</div>
+                <div class="gift-text">Body Cruzado</div>
+                <a href="https://petitpima.com.pe/shop/body-cruzado-manga-larga/" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 38. Gorrito -->
+            <div class="gift-card">
+                <div class="gift-icon">🧢</div>
+                <div class="gift-text">Gorrito</div>
+                <a href="https://petitpima.com.pe/shop/gorrito/" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 39. Babita Doble Tela -->
+            <div class="gift-card">
+                <div class="gift-icon">🍽️</div>
+                <div class="gift-text">Babita Doble Tela</div>
+                <a href="https://petitpima.com.pe/shop/babita-doble/" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 40. Conjunto -->
+            <div class="gift-card">
+                <div class="gift-icon">👶👖</div>
+                <div class="gift-text">Conjunto de Ropa</div>
+                <a href="https://pe.hm.com/1134015005-357655/p" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 41. Libro Montessori -->
+            <div class="gift-card">
+                <div class="gift-icon">📚</div>
+                <div class="gift-text">Libro Montessori</div>
+                <a href="https://www.amazon.com/-/es/Macabaka-Montessori-Soft-Baby-Book/dp/B0F7LFRKLK/ref=sr_1_8?__mk_es_US=%C3%85M%C3%85%C5%BD%C3%95%C3%91&sr=8-8" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 42. Libros de Tela -->
+            <div class="gift-card">
+                <div class="gift-icon">📖</div>
+                <div class="gift-text">Libros de Tela</div>
+                <a href="https://www.amazon.com/-/es/beiens-0-3-6-12-18-interactivos-cochecitos-desarrollo/dp/B07TXYC6WD/ref=sr_1_15?__mk_es_US=%C3%85M%C3%85%C5%BD%C3%95%C3%91&sr=8-15" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+            
+            <!-- 43. Conjunto Camisa -->
+            <div class="gift-card">
+                <div class="gift-icon">👔</div>
+                <div class="gift-text">Conjunto Camisa a Rayas</div>
+                <a href="https://tinykidsstore.myshopify.com/products/conjunto-camisa-a-rayas" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 44. Overol Denim -->
+            <div class="gift-card">
+                <div class="gift-icon">👖</div>
+                <div class="gift-text">Overol Denim</div>
+                <a href="https://tinykidsstore.myshopify.com/products/overol-denim?variant=52084382531864" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 45. Conjunto Teddy -->
+            <div class="gift-card">
+                <div class="gift-icon">🧸</div>
+                <div class="gift-text">Conjunto Teddy</div>
+                <a href="https://tinykidsstore.myshopify.com/products/conjunto-teddy-white" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 46. Conjunto Vichy Green -->
+            <div class="gift-card">
+                <div class="gift-icon">🟩</div>
+                <div class="gift-text">Conjunto Vichy Green</div>
+                <a href="https://tinykidsstore.myshopify.com/products/conjunto-vichy-green" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 47. Conjunto Vichy Amarillo -->
+            <div class="gift-card">
+                <div class="gift-icon">🟨</div>
+                <div class="gift-text">Conjunto Vichy Amarillo</div>
+                <a href="https://tinykidsstore.myshopify.com/products/conjunto-vichy-amarillo" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+
+            <!-- 48. Aspirador Nasal -->
+            <div class="gift-card">
+                <div class="gift-icon">💨</div>
+                <div class="gift-text">Aspirador Nasal</div>
+                <a href="https://www.instagram.com/reel/DblekW8RQD2/?mdxt=dzh1czhpdXozeml4" target="_blank" class="gift-btn-link">Comprar</a>
+            </div>
+        </div>
+
+        <button class="modal-close" id="closeGiftsBtn" style="margin-top:15px;">Cerrar</button>
+    </div>
+</div>
+
+<!-- ===== MODAL DE GÉNEROS (BAILETÓN) CON LINKS A YOUTUBE ===== -->
+<div class="modal-overlay" id="mixesModal">
+    <div class="modal-content">
+        <h3>🎵 Géneros de la Noche</h3>
+        <p style="margin-bottom:4px; font-size:0.75rem;">
+            Elige tu ritmo y prepárate para el Bailetón.
+        </p>
+        
+        <div class="mix-list">
+            <!-- Salsa -->
+            <a href="https://www.youtube.com/watch?v=BMcb8D7Zzy8&list=RDBMcb8D7Zzy8&start_radio=1&t=955s" target="_blank" class="mix-list-item">
+                <div class="mix-info">
+                    <span class="mix-icon">🎶</span>
+                    <span class="mix-text">Salsa</span>
+                </div>
+                <div class="mix-btn-play" style="display: flex; justify-content: center; align-items: center; text-decoration: none;">▶</div>
+            </a>
+            
+            <!-- Festejo -->
+            <a href="https://youtu.be/xMLLhqpDzUw?list=RDxMLLhqpDzUw" target="_blank" class="mix-list-item">
+                <div class="mix-info">
+                    <span class="mix-icon">🥁</span>
+                    <span class="mix-text">Festejo</span>
+                </div>
+                <div class="mix-btn-play" style="display: flex; justify-content: center; align-items: center; text-decoration: none;">▶</div>
+            </a>
+
+            <!-- Caporales -->
+            <a href="https://www.youtube.com/watch?v=1KXXGSoGQjw&list=RD1KXXGSoGQjw&start_radio=1&t=1124s" target="_blank" class="mix-list-item">
+                <div class="mix-info">
+                    <span class="mix-icon">💃</span>
+                    <span class="mix-text">Caporales</span>
+                </div>
+                <div class="mix-btn-play" style="display: flex; justify-content: center; align-items: center; text-decoration: none;">▶</div>
+            </a>
+
+            <!-- Cumbia -->
+            <a href="https://www.youtube.com/watch?v=oyVoZ52sps8&list=RDoyVoZ52sps8&start_radio=1" target="_blank" class="mix-list-item">
+                <div class="mix-info">
+                    <span class="mix-icon">🎺</span>
+                    <span class="mix-text">Cumbia</span>
+                </div>
+                <div class="mix-btn-play" style="display: flex; justify-content: center; align-items: center; text-decoration: none;">▶</div>
+            </a>
+
+            <!-- Huayno -->
+            <a href="https://www.youtube.com/watch?v=Km7Vv5Kmf8s&list=RDKm7Vv5Kmf8s&start_radio=1" target="_blank" class="mix-list-item">
+                <div class="mix-info">
+                    <span class="mix-icon">🪕</span>
+                    <span class="mix-text">Huayno</span>
+                </div>
+                <div class="mix-btn-play" style="display: flex; justify-content: center; align-items: center; text-decoration: none;">▶</div>
+            </a>
+
+            <!-- Rock -->
+            <a href="https://www.youtube.com/watch?v=8OcHH7SrCBw&list=RD8OcHH7SrCBw&start_radio=1&t=928s" target="_blank" class="mix-list-item">
+                <div class="mix-info">
+                    <span class="mix-icon">🎸</span>
+                    <span class="mix-text">Rock</span>
+                </div>
+                <div class="mix-btn-play" style="display: flex; justify-content: center; align-items: center; text-decoration: none;">▶</div>
+            </a>
+
+            <!-- Explosión de Iquitos -->
+            <a href="https://www.youtube.com/watch?v=CMyrIRc-L6c&list=RDCMyrIRc-L6c&start_radio=1" target="_blank" class="mix-list-item">
+                <div class="mix-info">
+                    <span class="mix-icon">🎆</span>
+                    <span class="mix-text">Explosión de Iquitos</span>
+                </div>
+                <div class="mix-btn-play" style="display: flex; justify-content: center; align-items: center; text-decoration: none;">▶</div>
+            </a>
+        </div>
+
+        <button class="modal-close" id="closeMixesBtn" style="margin-top:10px;">Cerrar</button>
+    </div>
+</div>
+
+<!-- MODAL DE VIP BLOQUEADO -->
+<div class="modal-overlay" id="vipModal">
+    <div class="modal-content">
+        <h3>🕶️ Sorpresa VIP</h3>
+        <p style="margin-bottom:15px; font-size:0.9rem;">
+            Estamos preparando una sorpresa especial para los más atentos. Vuelve pronto...
+        </p>
+        <div style="background: rgba(212, 175, 55, 0.1); padding: 15px; border-radius: 15px; border: 1px dashed #d4af37; margin-bottom: 15px;">
+            <p style="font-size: 0.85rem; font-weight: 600; color: #fff;">🤫 Mantente atento</p>
+            <p style="font-size: 0.75rem; margin-top: 5px;">Se habilitará 1 semana antes del evento. Los primeros en llegar se llevarán un premio que no olvidarán. Te esperamos.</p>
+        </div>
+        <p style="font-size: 0.75rem; color: #a08c6a;">Vuelve a revisar cuando la barra de progreso esté llena.</p>
+        <button class="modal-close" id="closeVipModalBtn">Entendido</button>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- JAVASCRIPT                                                    -->
+<!-- ============================================================ -->
+<script>
+    (function() {
+        // ----- CONFETI DE BIENVENIDA Y CELEBRACIÓN -----
+        const confettiContainer = document.getElementById('confetti-container');
+        const colors = ['#d4af37', '#ffd700', '#fff', '#f5e9d8'];
+        
+        function createConfetti(amount = 40) {
+            for (let i = 0; i < amount; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                confetti.style.animationDelay = Math.random() * 1 + 's';
+                if (Math.random() > 0.5) confetti.style.borderRadius = '50%';
+                confettiContainer.appendChild(confetti);
+                setTimeout(() => { confetti.remove(); }, 4000);
+            }
+        }
+        
+        window.addEventListener('load', () => createConfetti(40));
+
+        // ----- LÓGICA DEL CONTADOR Y BARRA DINÁMICA -----
+        const targetDate = new Date('December 12, 2026 19:40:00 GMT-0500').getTime();
+        const timelineLineFill = document.getElementById('timelineLineFill');
+        let lastMilestoneChecked = false;
+
+        // Variables del botón VIP
+        const vipBtn = document.getElementById('vipBtn');
+        const vipBtnText = document.getElementById('vipBtnText');
+        const vipProgressBar = document.getElementById('vipProgressBar');
+        let isVipActive = false;
+        
+        function updateCountdown() {
+            const now = new Date().getTime();
+            let diff = targetDate - now;
+            if (diff < 0) diff = 0;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+
+            // Actualizar Tarjeta de Próximo Hito
+            const milestoneDesc = document.getElementById('milestone-desc');
+            const milestoneSub = document.getElementById('milestone-sub');
+
+            if (days > 7) {
+                milestoneDesc.textContent = `Faltan ${days} días`;
+                milestoneSub.textContent = '¡La cuenta regresiva ya comenzó!';
+            } else if (days >= 1) {
+                milestoneDesc.textContent = `Faltan ${days} días`;
+                milestoneSub.textContent = '¡Ya casi es el gran día!';
+            } else {
+                milestoneDesc.textContent = `¡Hoy es el día!`;
+                milestoneSub.textContent = '¡Prepárate para la fiesta!';
+                
+                if (!lastMilestoneChecked) {
+                    createConfetti(100);
+                    lastMilestoneChecked = true;
+                }
+            }
+
+            // ----- ACTUALIZAR PASOS Y BARRA DINÁMICA -----
+            const steps = document.querySelectorAll('.progress-step');
+            
+            steps.forEach(step => {
+                step.classList.remove('completed', 'active');
+                const icon = step.querySelector('.step-icon');
+                icon.textContent = step.getAttribute('data-icon') || '⏳';
+            });
+
+            let linePercentage = 0;
+
+            if (days > 30) {
+                steps[0].classList.add('active'); 
+                steps[0].querySelector('.step-icon').textContent = '⏳';
+                linePercentage = 0;
+            } 
+            else if (days > 7) {
+                steps[0].classList.add('completed');
+                linePercentage = 10 + ((30 - days) / 23) * 15; 
+            } 
+            else if (days > 2) {
+                steps[0].classList.add('completed');
+                steps[1].classList.add('completed');
+                linePercentage = 25 + ((7 - days) / 5) * 25;
+            } 
+            else if (days === 2) {
+                steps[0].classList.add('completed');
+                steps[1].classList.add('completed');
+                linePercentage = 50;
+            } 
+            else if (days === 1) {
+                steps[0].classList.add('completed');
+                steps[1].classList.add('completed');
+                steps[2].classList.add('completed');
+                linePercentage = 75;
+            } 
+            else if (days === 0) {
+                steps[0].classList.add('completed');
+                steps[1].classList.add('completed');
+                steps[2].classList.add('completed');
+                steps[3].classList.add('completed');
+                linePercentage = 100;
+            }
+
+            timelineLineFill.style.width = linePercentage + '%';
+
+            // ----- LÓGICA DEL BOTÓN VIP AUTOMÁTICO -----
+            if (days > 7) {
+                // Bloqueado
+                vipBtn.classList.remove('unlocked');
+                if (!isVipActive) {
+                    vipBtnText.innerHTML = '🔒 Modo VIP (Bloqueado)';
+                }
+                let progressPercent = ((7 - (days - 7)) / 7) * 100; 
+                if (progressPercent < 0) progressPercent = 0;
+                if (progressPercent > 100) progressPercent = 100;
+                if (days > 14) vipProgressBar.style.width = '10%';
+                else vipProgressBar.style.width = progressPercent + '%';
+                
+            } else {
+                // Desbloqueado (7 días o menos)
+                vipBtn.classList.add('unlocked');
+                if (!isVipActive) {
+                    vipBtnText.innerHTML = '🕶️ Modo VIP (Desbloqueado)';
+                }
+                vipProgressBar.style.width = '100%';
+            }
+        }
+        
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // ----- CLIC EN EL BOTÓN VIP -----
+        vipBtn.addEventListener('click', function() {
+            if (!vipBtn.classList.contains('unlocked')) {
+                document.getElementById('vipModal').classList.add('active');
+            } else {
+                isVipActive = !isVipActive;
+                if (isVipActive) {
+                    document.body.classList.add('vip-active');
+                    vipBtnText.innerHTML = '🕶️ VIP ON (Toca para salir)';
+                } else {
+                    document.body.classList.remove('vip-active');
+                    vipBtnText.innerHTML = '🕶️ Modo VIP (Desbloqueado)';
+                }
+            }
+        });
+
+        // Cerrar Modal VIP
+        document.getElementById('closeVipModalBtn').addEventListener('click', function() { 
+            document.getElementById('vipModal').classList.remove('active'); 
+        });
+        document.getElementById('vipModal').addEventListener('click', function(e) { 
+            if (e.target === this) this.classList.remove('active'); 
+        });
+
+        // ----- BOTÓN SORPRESA DE HOY (CONFETI) -----
+        document.getElementById('todayStep').addEventListener('click', function() {
+            createConfetti(80);
+        });
+
+        // ----- MODAL LISTA DE REGALOS -----
+        const modalGifts = document.getElementById('giftsModal');
+        const openGiftsBtn = document.getElementById('openGiftsBtn');
+        const closeGiftsBtn = document.getElementById('closeGiftsBtn');
+        const giftSearchInput = document.getElementById('giftSearchInput');
+        const giftCards = document.querySelectorAll('.gift-card');
+
+        openGiftsBtn.addEventListener('click', function() { 
+            modalGifts.classList.add('active'); 
+            giftSearchInput.value = ''; 
+            giftCards.forEach(card => card.style.display = 'flex'); 
+        });
+        closeGiftsBtn.addEventListener('click', function() { modalGifts.classList.remove('active'); });
+        modalGifts.addEventListener('click', function(e) { if (e.target === modalGifts) modalGifts.classList.remove('active'); });
+
+        giftSearchInput.addEventListener('input', function() {
+            const query = this.value.toLowerCase().trim();
+            giftCards.forEach(card => {
+                const text = card.querySelector('.gift-text').textContent.toLowerCase();
+                if (text.includes(query)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // ----- MODAL MIXES -----
+        const modalMixes = document.getElementById('mixesModal');
+        const openMixesBtn = document.getElementById('openMixesBtn');
+        const closeMixesBtn = document.getElementById('closeMixesBtn');
+
+        openMixesBtn.addEventListener('click', function() { modalMixes.classList.add('active'); });
+        closeMixesBtn.addEventListener('click', function() { modalMixes.classList.remove('active'); });
+        modalMixes.addEventListener('click', function(e) { if (e.target === modalMixes) modalMixes.classList.remove('active'); });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                modalGifts.classList.remove('active');
+                modalMixes.classList.remove('active');
+                document.getElementById('vipModal').classList.remove('active');
+            }
+        });
+    })();
+</script>
+</body>
+</html>
