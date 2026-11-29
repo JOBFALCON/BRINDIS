@@ -266,8 +266,15 @@
         }
         .vip-progress-bar {
             position: absolute; top: 0; left: 0; height: 100%; width: 0%;
-            background: linear-gradient(90deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.3));
-            transition: width 1s linear; z-index: 0;
+            background: linear-gradient(90deg, #d4af37 0%, #ffd700 50%, #d4af37 100%);
+            background-size: 200% 100%;
+            animation: flowGold 3s linear infinite;
+            transition: width 1.5s ease-out; 
+            z-index: 0;
+        }
+        @keyframes flowGold {
+            0% { background-position: 100% 0; }
+            100% { background-position: -100% 0; }
         }
         .vip-btn-text { position: relative; z-index: 1; display: flex; align-items: center; gap: 5px; }
         
@@ -278,7 +285,14 @@
             animation: pulseButton 2s infinite alternate;
         }
         .vip-btn.unlocked .vip-progress-bar {
-            background: linear-gradient(90deg, rgba(255, 0, 255, 0.2), rgba(255, 0, 255, 0.5)); width: 100% !important;
+            background: linear-gradient(90deg, #ff00ff 0%, #00ffff 50%, #ff00ff 100%);
+            background-size: 200% 100%;
+            animation: flowNeon 2s linear infinite;
+            width: 100% !important;
+        }
+        @keyframes flowNeon {
+            0% { background-position: 100% 0; }
+            100% { background-position: -100% 0; }
         }
         @keyframes pulseButton {
             0% { box-shadow: 0 0 15px rgba(255, 0, 255, 0.4); }
@@ -289,6 +303,23 @@
             background: #ff00ff; color: #000; font-weight: 700; border-color: #ff00ff;
         }
         body.vip-active .vip-btn .vip-progress-bar { background: transparent; }
+
+        /* Partícula de brillo para la barra VIP */
+        .sparkle {
+            position: absolute;
+            width: 4px; height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 8px 2px #ffd700;
+            top: 50%; transform: translateY(-50%);
+            animation: sparkleFloat 1s forwards;
+            pointer-events: none;
+            z-index: 2;
+        }
+        @keyframes sparkleFloat {
+            0% { opacity: 1; transform: translateY(-50%) scale(1); }
+            100% { opacity: 0; transform: translateY(-150%) scale(0); }
+        }
 
         /* ============================================================ */
         /* 3. SECCIONES Y TEXTOS (OPTIMIZADO)                           */
@@ -867,6 +898,111 @@
             box-shadow: 0 0 15px rgba(255,0,255,0.3); 
             color: #fff; 
         }
+        
+        /* ============================================================ */
+        /* ESTILOS NUEVOS PARA LA CAJA FUERTE VIP Y LOS PREMIOS         */
+        /* ============================================================ */
+        .puzzle-container {
+            text-align: center;
+            padding: 10px;
+        }
+        .puzzle-container p {
+            font-size: 0.9rem;
+            color: #e0e0e0;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        .puzzle-input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid #d4af37;
+            background: rgba(0,0,0,0.5);
+            color: #fff;
+            font-size: 1rem;
+            text-align: center;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            outline: none;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+        .puzzle-input:focus {
+            border-color: #ffd700;
+            box-shadow: 0 0 15px rgba(212,175,55,0.5);
+        }
+        .puzzle-input.error {
+            border-color: #ff3333;
+            box-shadow: 0 0 15px rgba(255,51,51,0.5);
+            animation: shake 0.5s;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        .puzzle-btn {
+            background: #d4af37;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Tarjetas de la sección VIP */
+        .vip-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,0,255,0.3);
+            border-radius: 16px;
+            padding: 15px;
+            margin-top: 15px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .vip-card::before {
+            content: '';
+            position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: #ff00ff;
+        }
+        .vip-card h5 {
+            color: #fff;
+            font-size: 1rem;
+            margin-bottom: 5px;
+            text-shadow: 0 0 10px #ff00ff;
+        }
+        .vip-card p {
+            font-size: 0.8rem;
+            color: #c9bda8;
+            margin-bottom: 10px;
+        }
+        .btn-vip-action {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            width: 100%;
+        }
+        .btn-pilsen {
+            background: rgba(37, 211, 102, 0.1);
+            border: 1px solid #25D366;
+            color: #25D366;
+        }
+        .btn-premio {
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid #00ffff;
+            color: #00ffff;
+            box-shadow: 0 0 15px rgba(0,255,255,0.3);
+        }
     </style>
 </head>
 <body>
@@ -1146,25 +1282,47 @@
         </div>
     </div>
 
-    <!-- 10. SECCIÓN SECRETA VIP -->
-    <div class="section vip-secret center-content">
-        <h4 class="shimmer-text" style="font-weight:400; letter-spacing:1px; font-size:1.2rem; margin-top:4px;">🎁 ¡Participa por el Premio! 🎁</h4>
+    <!-- 10. SECCIÓN SECRETA VIP (CON 2 TARJETAS SEPARADAS) -->
+    <div class="section vip-secret">
+        <h4 class="shimmer-text center-content" style="font-weight:400; letter-spacing:1px; font-size:1.2rem; margin-top:4px;">🕶️ Acceso VIP Concedido</h4>
         <div class="separator"></div>
-        <p class="text-base" style="font-size:0.9rem; max-width:280px; margin:0 auto 10px; line-height: 1.5;">
-            Confirma tu asistencia ahora y participa para ser una de las <strong>10 primeras personas</strong> en llevarte un premio sorpresa en la fiesta.
-        </p>
-        <p style="font-size: 0.8rem; color: #ffd700; font-weight: 600; margin-bottom: 15px;">
-            ¡Te esperamos y te deseamos suerte! 🍀
-        </p>
-        <p style="font-size: 0.75rem; color: #c9bda8; margin-bottom: 15px;">
-            (Si eres uno de los 10 primeros, te estaremos confirmando por aquí)
-        </p>
+        
+        <!-- Tarjeta 1: Pilsen -->
+        <div class="vip-card">
+            <h5>🍺 Tu Pilsen te espera</h5>
+            <p>Por ser uno de los 10 primeros, tu lata bien fría está asegurada.</p>
+            <a href="https://wa.me/51949238522?text=%C2%A1Cay%C3%B3%20uno%20de%20los%2010%20primeros!%20%F0%9F%95%B6%EF%B8%8F%20Reclamo%20mi%20lata%20de%20Pilsen%20bien%20fr%C3%ADa%20para%20el%20Brindis." target="_blank" class="btn-vip-action btn-pilsen">
+                Reclamar mi Pilsen
+            </a>
+        </div>
 
-        <a href="https://wa.me/51949238522?text=Hola%20Job%2C%20confirmo%20mi%20asistencia%20al%20Brindis%20por%20la%20familia%20y%20quiero%20participar%20por%20el%20premio%20VIP.%20%C2%A1Soy%20uno%20de%20los%2010%20primeros!" target="_blank" class="btn-gold btn-whatsapp-papa" style="max-width:260px; display:inline-block;">
-            💬 Confirmar para el Premio
-        </a>
+        <!-- Tarjeta 2: Competencia -->
+        <div class="vip-card">
+            <h5>🔥 El Reto de los 10</h5>
+            <p>Confirma tu asistencia para entrar a la competencia y llevarte el premio.</p>
+            <a href="https://wa.me/51949238522?text=%F0%9F%94%A5%20Confirmo%20mi%20asistencia.%20%C2%A1Estoy%20listo%20para%20el%20reto%20de%20los%2010%20primeros%20y%20voy%20por%20el%20premio!" target="_blank" class="btn-vip-action btn-premio">
+                Participar en la Competencia
+            </a>
+        </div>
     </div>
 
+</div>
+
+<!-- ===== MODAL DE LA CAJA FUERTE (ACERTIJO) ===== -->
+<div class="modal-overlay" id="vipPuzzleModal">
+    <div class="modal-content" style="border-color: #00ffff; box-shadow: 0 0 40px rgba(0,255,255,0.3);">
+        <h3 style="font-family: 'Great Vibes', cursive; font-size: 2rem; color: #00ffff; margin-bottom: 10px;">Acceso Restringido</h3>
+        <p style="margin-bottom: 15px; font-size: 0.85rem;">Para desbloquear la sorpresa, resuelve el acertijo:</p>
+        
+        <div class="puzzle-container">
+            <p style="font-style: italic; color: #ffd700; font-size: 1rem; line-height: 1.4;">
+                "¿Qué número, al multiplicarlo por 2 y restarle su mitad, da como resultado 18?"
+            </p>
+            <input type="text" class="puzzle-input" id="puzzleInput" placeholder="ESCRIBE AQUÍ..." autocomplete="off">
+            <button class="puzzle-btn" id="puzzleSubmitBtn">Desbloquear</button>
+            <p id="puzzleError" style="color: #ff3333; font-size: 0.75rem; margin-top: 10px; display: none;">Respuesta incorrecta. Intenta de nuevo.</p>
+        </div>
+    </div>
 </div>
 
 <!-- ===== MODAL DE LISTA DE REGALOS (ESTILO VIP CON BUSCADOR Y SCROLL) ===== -->
@@ -1596,7 +1754,7 @@
     </div>
 </div>
 
-<!-- MODAL DE VIP BLOQUEADO -->
+<!-- MODAL DE VIP BLOQUEADO (Mensaje informativo si tocan el candado) -->
 <div class="modal-overlay" id="vipModal">
     <div class="modal-content">
         <h3>🕶️ Sorpresa VIP</h3>
@@ -1729,23 +1887,32 @@
 
             timelineLineFill.style.width = linePercentage + '%';
 
-            // ----- LÓGICA DEL BOTÓN VIP AUTOMÁTICO -----
+            // ----- LÓGICA DEL BOTÓN VIP AUTOMÁTICO Y CHISPAS -----
             if (days > 7) {
                 // Bloqueado
                 vipBtn.classList.remove('unlocked');
-                if (!isVipActive) {
+                if (!isVipActive && vipBtnText.innerHTML !== '🔒 Modo VIP (Bloqueado)') {
                     vipBtnText.innerHTML = '🔒 Modo VIP (Bloqueado)';
                 }
-                let progressPercent = ((7 - (days - 7)) / 7) * 100; 
+                
+                let progressPercent = ((30 - days) / 23) * 100;
                 if (progressPercent < 0) progressPercent = 0;
                 if (progressPercent > 100) progressPercent = 100;
-                if (days > 14) vipProgressBar.style.width = '10%';
-                else vipProgressBar.style.width = progressPercent + '%';
+                vipProgressBar.style.width = progressPercent + '%';
                 
+                // Generar chispas
+                if (Math.random() > 0.3) { 
+                    const sparkle = document.createElement('div');
+                    sparkle.classList.add('sparkle');
+                    sparkle.style.left = `calc(${vipProgressBar.style.width || '0%'} - 2px)`;
+                    vipBtn.appendChild(sparkle);
+                    setTimeout(() => sparkle.remove(), 1000);
+                }
+
             } else {
                 // Desbloqueado (7 días o menos)
                 vipBtn.classList.add('unlocked');
-                if (!isVipActive) {
+                if (!isVipActive && vipBtnText.innerHTML !== '🕶️ Modo VIP (Desbloqueado)') {
                     vipBtnText.innerHTML = '🕶️ Modo VIP (Desbloqueado)';
                 }
                 vipProgressBar.style.width = '100%';
@@ -1755,23 +1922,66 @@
         updateCountdown();
         setInterval(updateCountdown, 1000);
 
-        // ----- CLIC EN EL BOTÓN VIP -----
+        // ----- LÓGICA DEL MODAL DE ACERTIJO -----
+        const puzzleModal = document.getElementById('vipPuzzleModal');
+        const puzzleInput = document.getElementById('puzzleInput');
+        const puzzleSubmitBtn = document.getElementById('puzzleSubmitBtn');
+        const puzzleError = document.getElementById('puzzleError');
+
+        puzzleSubmitBtn.addEventListener('click', function() {
+            const userAnswer = puzzleInput.value.trim().toUpperCase();
+            
+            // Acepta "12" o "DOCE"
+            if (userAnswer === '12' || userAnswer === 'DOCE') {
+                // Acierto
+                puzzleModal.classList.remove('active');
+                puzzleInput.value = '';
+                puzzleError.style.display = 'none';
+                puzzleInput.classList.remove('error');
+                
+                // Activar VIP
+                isVipActive = true;
+                document.body.classList.add('vip-active');
+                vipBtnText.innerHTML = '🕶️ VIP ON (Toca para salir)';
+                createConfetti(100); // Lluvia de confeti al abrir
+            } else {
+                // Error
+                puzzleInput.classList.add('error');
+                puzzleError.style.display = 'block';
+                
+                // Quitar el error después de un momento
+                setTimeout(() => {
+                    puzzleInput.classList.remove('error');
+                }, 500);
+            }
+        });
+
+        // Permitir enviar con "Enter"
+        puzzleInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                puzzleSubmitBtn.click();
+            }
+        });
+
+        // ----- CLIC EN EL BOTÓN VIP PRINCIPAL -----
         vipBtn.addEventListener('click', function() {
             if (!vipBtn.classList.contains('unlocked')) {
+                // Si está bloqueado, muestra el modal informativo
                 document.getElementById('vipModal').classList.add('active');
             } else {
-                isVipActive = !isVipActive;
-                if (isVipActive) {
-                    document.body.classList.add('vip-active');
-                    vipBtnText.innerHTML = '🕶️ VIP ON (Toca para salir)';
+                if (!isVipActive) {
+                    // Si está desbloqueado pero no activo, abrir la Caja Fuerte (Acertijo)
+                    puzzleModal.classList.add('active');
                 } else {
+                    // Si ya está activo, desactivar
+                    isVipActive = false;
                     document.body.classList.remove('vip-active');
                     vipBtnText.innerHTML = '🕶️ Modo VIP (Desbloqueado)';
                 }
             }
         });
 
-        // Cerrar Modal VIP
+        // Cerrar Modal VIP informativo
         document.getElementById('closeVipModalBtn').addEventListener('click', function() { 
             document.getElementById('vipModal').classList.remove('active'); 
         });
@@ -1825,6 +2035,7 @@
                 modalGifts.classList.remove('active');
                 modalMixes.classList.remove('active');
                 document.getElementById('vipModal').classList.remove('active');
+                puzzleModal.classList.remove('active');
             }
         });
     })();
