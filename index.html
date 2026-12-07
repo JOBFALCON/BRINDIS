@@ -970,16 +970,48 @@
             content: '';
             position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: #ff00ff;
         }
-        .vip-card h5 {
+        
+        /* Nuevo encabezado de tarjeta con Badge de contador */
+        .vip-card-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 2;
+        }
+        .vip-card-header h5 {
             color: #fff;
             font-size: 1rem;
-            margin-bottom: 5px;
             text-shadow: 0 0 10px #ff00ff;
+            margin: 0;
         }
+        .cupos-badge {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #ff00ff;
+            color: #fff;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(255,0,255,0.5);
+        }
+        .cupos-badge.verde {
+            border-color: #25D366;
+            box-shadow: 0 0 10px rgba(37,211,102,0.5);
+        }
+        .cupos-badge.cian {
+            border-color: #00ffff;
+            box-shadow: 0 0 10px rgba(0,255,255,0.5);
+        }
+
         .vip-card p {
             font-size: 0.8rem;
             color: #c9bda8;
             margin-bottom: 10px;
+            position: relative;
+            z-index: 2;
         }
         .btn-vip-action {
             display: inline-block;
@@ -991,6 +1023,8 @@
             text-transform: uppercase;
             letter-spacing: 1px;
             width: 100%;
+            position: relative;
+            z-index: 2;
         }
         .btn-pilsen {
             background: rgba(37, 211, 102, 0.1);
@@ -1002,6 +1036,34 @@
             border: 1px solid #00ffff;
             color: #00ffff;
             box-shadow: 0 0 15px rgba(0,255,255,0.3);
+        }
+
+        /* Lista de nombres confirmados */
+        .lista-confirmados {
+            margin-top: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px dashed rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 10px;
+            text-align: left;
+            position: relative;
+            z-index: 2;
+        }
+        .lista-confirmados-title {
+            font-size: 0.65rem;
+            color: #a08c6a;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .lista-nombres {
+            font-size: 0.8rem;
+            color: #e0e0e0;
+            font-weight: 600;
+            line-height: 1.4;
         }
     </style>
 </head>
@@ -1282,27 +1344,43 @@
         </div>
     </div>
 
-    <!-- 10. SECCIÓN SECRETA VIP (CON 2 TARJETAS SEPARADAS) -->
+    <!-- 10. SECCIÓN SECRETA VIP (CON 2 TARJETAS Y LISTA DE CONFIRMADOS) -->
     <div class="section vip-secret">
         <h4 class="shimmer-text center-content" style="font-weight:400; letter-spacing:1px; font-size:1.2rem; margin-top:4px;">🕶️ Acceso VIP Concedido</h4>
         <div class="separator"></div>
         
         <!-- Tarjeta 1: Pilsen -->
         <div class="vip-card">
-            <h5>🍺 Tu Pilsen te espera</h5>
-            <p>Por ser uno de los 10 primeros, tu lata bien fría está asegurada.</p>
+            <div class="vip-card-header">
+                <h5>🍺 Tu Pilsen te espera</h5>
+                <span class="cupos-badge verde">3 / 10</span>
+            </div>
+            <p>Por ser uno de los 10 primeros, tu lata bien fría está asegurada. Te avisaremos por aquí.</p>
             <a href="https://wa.me/51949238522?text=%C2%A1Cay%C3%B3%20uno%20de%20los%2010%20primeros!%20%F0%9F%95%B6%EF%B8%8F%20Reclamo%20mi%20lata%20de%20Pilsen%20bien%20fr%C3%ADa%20para%20el%20Brindis." target="_blank" class="btn-vip-action btn-pilsen">
                 Reclamar mi Pilsen
             </a>
+            <!-- Lista de Confirmados -->
+            <div class="lista-confirmados">
+                <div class="lista-confirmados-title">📋 Confirmados:</div>
+                <div class="lista-nombres">Miguel, Elvis, Angelo</div>
+            </div>
         </div>
 
         <!-- Tarjeta 2: Competencia -->
         <div class="vip-card">
-            <h5>🔥 El Reto de los 10</h5>
-            <p>Confirma tu asistencia para entrar a la competencia y llevarte el premio.</p>
+            <div class="vip-card-header">
+                <h5>🔥 El Reto de los 10</h5>
+                <span class="cupos-badge cian">1 / 10</span>
+            </div>
+            <p>Confirma tu asistencia para entrar a la competencia y llevarte el premio. Te avisaremos por aquí.</p>
             <a href="https://wa.me/51949238522?text=%F0%9F%94%A5%20Confirmo%20mi%20asistencia.%20%C2%A1Estoy%20listo%20para%20el%20reto%20de%20los%2010%20primeros%20y%20voy%20por%20el%20premio!" target="_blank" class="btn-vip-action btn-premio">
                 Participar en la Competencia
             </a>
+            <!-- Lista de Confirmados -->
+            <div class="lista-confirmados">
+                <div class="lista-confirmados-title">📋 Confirmados:</div>
+                <div class="lista-nombres">Angelo</div>
+            </div>
         </div>
     </div>
 
