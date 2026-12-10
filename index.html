@@ -589,21 +589,21 @@
         body.vip-active .milestone-sub { color: #00ffff; }
 
         /* ============================================================ */
-        /* LÍNEA DE TIEMPO Y BARRA DINÁMICA                             */
+        /* LÍNEA DE TIEMPO Y BARRA DINÁMICA (CORREGIDO Y SEPARADO)      */
         /* ============================================================ */
         .timeline-progress {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
             position: relative;
-            padding: 0 10px;
+            padding: 0 5px; /* Ajuste para que los extremos tengan margen */
             margin-top: 10px;
         }
 
         .timeline-progress::before {
             content: '';
             position: absolute;
-            top: 15px; left: 30px; right: 30px;
+            top: 15px; left: 25px; right: 25px;
             height: 2px;
             background: rgba(255, 255, 255, 0.1);
             z-index: 1;
@@ -612,7 +612,7 @@
         .timeline-line-fill {
             position: absolute;
             top: 15px;
-            left: 30px;
+            left: 25px;
             height: 2px;
             width: 0%;
             background: linear-gradient(90deg, #d4af37, #ffd700);
@@ -747,6 +747,69 @@
             .countdown-number { font-size: 1.8rem; }
             .countdown-box { min-width: 45px; padding: 6px 8px; }
             .countdown-separator { font-size: 1.5rem; }
+        }
+
+        /* ============================================================ */
+        /* BANNER DE RECEPCIÓN DESTACADO                                */
+        /* ============================================================ */
+        .recepcion-banner {
+            background: linear-gradient(135deg, rgba(212,175,55,0.1) 0%, rgba(0,0,0,0) 100%);
+            border: 1px dashed rgba(212, 175, 55, 0.5);
+            border-radius: 16px;
+            padding: 20px 15px;
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+        body.vip-active .recepcion-banner {
+            background: linear-gradient(135deg, rgba(255,0,255,0.1) 0%, rgba(0,0,0,0) 100%);
+            border-color: rgba(255, 0, 255, 0.5);
+            box-shadow: 0 0 20px rgba(255,0,255,0.2);
+        }
+        
+        .recepcion-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 0 10px #d4af37, 0 0 20px #d4af37;
+            margin-bottom: 5px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.5s ease;
+        }
+        body.vip-active .recepcion-title {
+            text-shadow: 0 0 10px #ff00ff, 0 0 20px #00ffff;
+        }
+
+        .recepcion-time {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #d4af37;
+            line-height: 1;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(212,175,55,0.5);
+            transition: all 0.5s ease;
+        }
+        body.vip-active .recepcion-time {
+            color: #00ffff;
+            text-shadow: 0 0 15px rgba(0,255,255,0.8);
+        }
+
+        .recepcion-desc {
+            font-size: 0.85rem;
+            color: #a08c6a;
+            font-style: italic;
+            transition: all 0.5s ease;
+        }
+        body.vip-active .recepcion-desc {
+            color: #e0e0ff;
+        }
+
+        @media (max-width: 480px) {
+            .recepcion-title { font-size: 1.2rem; }
+            .recepcion-time { font-size: 1.8rem; }
         }
 
         /* Animaciones Scroll */
@@ -1183,12 +1246,19 @@
         </div>
     </div>
 
-    <!-- 4. CRONOGRAMA -->
+    <!-- 4. CRONOGRAMA CON BANNER DE RECEPCIÓN -->
     <div class="section cronograma">
         <div style="display:flex; align-items:center; justify-content: center; margin-bottom:2px;">
             <h3 class="shimmer-text" style="font-weight:400; letter-spacing:1px; font-size:1rem;">Cronograma de la Noche</h3>
         </div>
         <div class="separator" style="margin: 0 auto 6px;"></div>
+
+        <!-- Banner de Recepción Destacado -->
+        <div class="recepcion-banner">
+            <div class="recepcion-title">🍸 Recepción</div>
+            <div class="recepcion-time">07:20 PM</div>
+            <div class="recepcion-desc">Bienvenidos al inicio de una noche inolvidable.</div>
+        </div>
 
         <div class="timeline">
             <div class="timeline-item">
@@ -1349,7 +1419,7 @@
         <h4 class="shimmer-text center-content" style="font-weight:400; letter-spacing:1px; font-size:1.2rem; margin-top:4px;">🕶️ Acceso VIP Concedido</h4>
         <div class="separator"></div>
         
-        <!-- Tarjeta 1: Pilsen -->
+        <!-- Tarjeta 1: Pilsen (Contador corregido a 4/10) -->
         <div class="vip-card">
             <div class="vip-card-header">
                 <h5>🍺 Tu Pilsen te espera</h5>
@@ -1366,7 +1436,7 @@
             </div>
         </div>
 
-        <!-- Tarjeta 2: Competencia -->
+        <!-- Tarjeta 2: Competencia (Contador corregido a 2/10) -->
         <div class="vip-card">
             <div class="vip-card-header">
                 <h5>🔥 El Reto de los 10</h5>
@@ -1403,7 +1473,7 @@
     </div>
 </div>
 
-<!-- ===== MODAL DE LISTA DE REGALOS (ESTILO VIP CON BUSCADOR Y SCROLL) ===== -->
+<!-- ===== MODAL DE LISTA DE REGALOS ===== -->
 <div class="modal-overlay" id="giftsModal">
     <div class="modal-content" style="padding: 20px 15px; border-color: #ffd700;">
         <h3 style="font-family: 'Great Vibes', cursive; font-size: 2rem; color: #d4af37; margin-bottom: 5px;">Mesa de Regalos</h3>
@@ -1755,7 +1825,7 @@
     </div>
 </div>
 
-<!-- ===== MODAL DE GÉNEROS (BAILETÓN) CON LINKS A YOUTUBE ===== -->
+<!-- ===== MODAL DE GÉNEROS (BAILETÓN) ===== -->
 <div class="modal-overlay" id="mixesModal">
     <div class="modal-content">
         <h3>🎵 Géneros de la Noche</h3>
@@ -1832,7 +1902,7 @@
     </div>
 </div>
 
-<!-- MODAL DE VIP BLOQUEADO (Mensaje informativo si tocan el candado) -->
+<!-- MODAL DE VIP BLOQUEADO (Mensaje informativo) -->
 <div class="modal-overlay" id="vipModal">
     <div class="modal-content">
         <h3>🕶️ Sorpresa VIP</h3>
